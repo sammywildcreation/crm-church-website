@@ -97,28 +97,44 @@
   }
 
   /* ── HERO ── */
-  /* The hero sits inside a fixed 844px .hero-clip and has its own scroll-pin
-     animation/transform (hero-pin). On mobile we want normal document flow so
-     the congregation photo starts right below the hero text (no dead gap). */
+  /* First screen = hero text + congregation photo, sized from the visible
+     screen height (svh) so the photo ends exactly at the bottom of any phone.
+     The hero is fixed and clipped to .hero-clip, so the photo and everything
+     after it scroll up over the text, as on desktop. */
+  .page {
+    --first-screen: max(100vh, 510px);
+    --band-h: clamp(130px, 30vh, 320px);
+  }
+  @supports (height: 100svh) {
+    .page {
+      --first-screen: max(100svh, 510px);
+      --band-h: clamp(130px, 30svh, 320px);
+    }
+  }
   .hero-clip {
-    height: auto !important;
+    height: var(--first-screen) !important;
     overflow: visible !important;
+    clip-path: inset(0);
   }
   .hero {
-    height: auto !important; min-height: 0 !important;
-    padding: 118px 28px 40px !important;
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--first-screen) !important; min-height: 0 !important;
+    padding: 64px 28px var(--band-h) !important;
     background-position: center top; background-size: cover;
     animation: none !important;
     transform: none !important;
   }
+  /* Spare space is split 45/55, so the text sits just above centre */
+  .hero::before { content: ""; flex: 45 0 0; }
+  .hero::after  { content: ""; flex: 55 0 0; }
   .hero .script { font-size: 36px; }
   .hero h1 { font-size: 40px; margin-top: 14px; line-height: 1.08; }
   .hero .sub { font-size: 18px; margin-top: 22px; }
 
   /* ── CONGREGATION BAND ── */
   .band-photo {
-    width: 100% !important; height: 210px !important;
-    margin: 0 0 0 !important; border-radius: 32px 32px 0 0 !important;
+    width: 100% !important; height: var(--band-h) !important;
+    margin: calc(-1 * var(--band-h)) 0 0 !important; border-radius: 32px 32px 0 0 !important;
   }
 
   /* ── INTRO ── */
@@ -309,7 +325,7 @@
   .footer-bottom { padding: 26px 0 34px !important; }
   .footer-bottom span { font-size: 13px !important; opacity: 0.7; }
 
-  /* ── Wordmark stagger (overlap effect) ── */
+  /* ── Wordmark: two lines, left-aligned ── */
   .brand .wordmark {
     display: flex !important;
     flex-direction: column !important;
@@ -324,13 +340,17 @@
     letter-spacing: 0.01em;
   }
   .brand .wordmark .wm-2 {
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1.1 !important;
-    margin-left: 9px !important;
-    margin-top: -1px !important;
-    letter-spacing: 0.03em;
-    opacity: 0.75;
+    letter-spacing: 0.01em;
   }
 
+}
+
+/* Very small phones: smaller hero text so it clears the photo */
+@media (max-width: 345px) {
+  .hero .script { font-size: 28px; }
+  .hero h1 { font-size: 33px; margin-top: 10px; }
+  .hero .sub { font-size: 16px; margin-top: 14px; }
 }

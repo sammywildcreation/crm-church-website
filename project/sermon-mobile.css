@@ -208,7 +208,7 @@
   .footer-bottom { padding: 26px 0 34px !important; }
   .footer-bottom span { font-size: 13px !important; opacity: 0.7; }
 
-  /* ── Wordmark stagger (overlap effect) ── */
+  /* ── Wordmark: two lines, left-aligned ── */
   .brand .wordmark {
     display: flex !important;
     flex-direction: column !important;
@@ -223,13 +223,10 @@
     letter-spacing: 0.01em;
   }
   .brand .wordmark .wm-2 {
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1.1 !important;
-    margin-left: 9px !important;
-    margin-top: -1px !important;
-    letter-spacing: 0.03em;
-    opacity: 0.75;
+    letter-spacing: 0.01em;
   }
 
 }
