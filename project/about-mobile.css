@@ -133,7 +133,8 @@
   .bcard .icon svg { width: 30px !important; height: 30px !important; }
   .bcard h3 { font-size: 22px !important; line-height: 1.3 !important; }
   .bcard p { font-size: 15px !important; line-height: 1.6 !important; margin-top: 12px; }
-  .bcard .verses { gap: 14px !important; margin-top: 16px !important; flex-wrap: wrap; }
+  .bcard .verses { flex-direction: column; align-items: flex-start !important; gap: 2px !important; margin-top: 16px !important; padding-top: 0 !important; }
+  .bcard .verses .divider { display: none; }
   .bcard .verses span { font-size: 15px !important; }
 
   /* ── WE EVANGELIZE band ── */

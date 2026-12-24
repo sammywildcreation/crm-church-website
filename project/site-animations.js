@@ -106,6 +106,7 @@
     var vp = window.innerHeight;
     var els = Array.from(document.querySelectorAll(SEL)).filter(function (el) {
       return !el.classList.contains('scroll-pop') &&
+             !el.closest('.bcard') &&
              el.getBoundingClientRect().top > vp * 0.88;
     });
 
