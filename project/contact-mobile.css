@@ -90,7 +90,7 @@
   .contact-hero p { font-size: 15px !important; line-height: 1.7 !important; max-width: none !important; }
 
   .contact-chips { flex-direction: column !important; gap: 14px !important; width: 100%; }
-  .contact-chip { min-width: 0 !important; width: 100% !important; padding: 14px !important; gap: 10px !important; }
+  .contact-chip { min-width: 0 !important; width: 100% !important; padding: 14px !important; gap: 10px !important; justify-content: center; }
   .contact-chip img { width: 48px !important; height: 48px !important; }
   .chip-icon { width: 44px !important; height: 44px !important; }
   /* Scales with the screen so the email address stays on one line */
