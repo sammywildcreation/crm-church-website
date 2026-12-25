@@ -24,7 +24,8 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(process.env.RESEND_API_KEY)
 
-    await resend.emails.send({
+    // Resend reports rejected emails in `error` instead of throwing
+    const { error } = await resend.emails.send({
       from: 'CRM Website <onboarding@resend.dev>',
       to: 'christherebuilder@gmail.com',
       replyTo: email,
@@ -45,6 +46,7 @@ export async function POST(req: NextRequest) {
         </div>
       `,
     })
+    if (error) throw error
 
     return NextResponse.json({ success: true }, { headers: CORS })
   } catch (err) {
